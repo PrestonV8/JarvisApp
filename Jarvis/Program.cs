@@ -119,6 +119,7 @@ namespace Jarvis
 
                 string response = await assistant.ChatAsync(input);
                 Console.WriteLine(response);
+                assistant.Speak(response);
                 Console.WriteLine();
             }
         }

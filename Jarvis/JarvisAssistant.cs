@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.Speech.Synthesis;
 
 namespace Jarvis
 {
@@ -17,6 +18,7 @@ namespace Jarvis
         private readonly string _model = "qwen";
         private readonly string _ollamaBaseUrl = "http://localhost:11434";
         private readonly string _ollamaChatUrl;
+        private readonly SpeechSynthesizer _synthesizer;
 
         private const string SystemPrompt =
             "You are Jarvis, a highly intelligent, witty, and efficient personal assistant. " +
@@ -34,6 +36,16 @@ namespace Jarvis
             _httpClient.Timeout = TimeSpan.FromSeconds(120);
             _conversationHistory = new List<Message>();
             _ollamaChatUrl = $"{_ollamaBaseUrl}/api/chat";
+
+            _synthesizer = new SpeechSynthesizer();
+            _synthesizer.SetOutputToDefaultAudioDevice();
+            _synthesizer.Rate = 1;
+            _synthesizer.Volume = 100;
+        }
+
+        public void Speak(string text) 
+        {
+            _synthesizer.SpeakAsync(text);
         }
 
         // --- Connection Checks ---
